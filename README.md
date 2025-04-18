@@ -1,6 +1,8 @@
 # Welcome to SysCaps
 
-You've found the official code repository for the paper [SysCaps: Language Interfaces for Simulation Surrogates of Complex Systems](https://arxiv.org/abs/2405.19653), which will be presented at the upcoming Foundation Models for Science: Progress, Opportunities, and Challenges workshop at [NeurIPS 2024](https://fm-science.github.io/). Our paper conjectures that interfaces (both text templates as well as conversational) makes interacting with simulation surrogate models for complex systems more intuitive and accessible for both non-experts and experts. "System captions", or SysCaps, are text-based descriptions of systems based on information contained in simulation metadata. Our paper's goal is to train multimodal regression models that take text inputs (SysCaps) and timeseries inputs (exogenous system conditions such as hourly weather) and regress timeseries simulation outputs (e.g. hourly building energy consumption). The experiments in our paper with building and wind farm simulators, which can be reproduced using this codebase, aim to help us understand whether a) accurate regression in this setting is possible and b) if so, how well can we do it. 
+You've found the official code repository for the ICLR 2025 paper [SysCaps: Language Interfaces for Simulation Surrogates of Complex Systems](https://arxiv.org/abs/2405.19653). It was also presented at the upcoming Foundation Models for Science: Progress, Opportunities, and Challenges workshop at [NeurIPS 2024](https://fm-science.github.io/). 
+
+We believe language interfaces (both text templates as well as conversational) make interacting with simulation surrogate models for complex systems more intuitive and accessible for both non-experts and experts. "System captions", or SysCaps, are text-based descriptions of systems based on information contained in simulation metadata. Our paper's explores training multimodal regression models that take text inputs (SysCaps) and timeseries inputs (exogenous system conditions such as hourly weather) and regress timeseries simulation outputs (e.g. hourly building energy consumption). The experiments in our paper with building and wind farm simulators, which can be reproduced using this codebase, aim to help us understand whether a) accurate regression in this setting is possible and b) if so, how well can we do it. 
 
 ## Getting started
 
@@ -65,7 +67,9 @@ Other environment variables that are used in the codebase:
 * `WANDB_ENTITY`=YOUR WANDB ENTITY NAME
 * `WANDB_PROJECT`=YOUR WANDB PROJECT NAME
 
-## Quickstart with captions data and pretrained models
+## Quickstart
+
+### Exploring text caption data and pretrained models
 
 You can check out the LLM-generated and key-value template text captions using HuggingFace datasets without much effort:
 
@@ -122,13 +126,13 @@ This script will automatically log outputs to `wandb` if the environment variabl
 
 For more training and data preprocessing details, see the README.md in the `scripts` directory.
 
-## Model evals
+## Running model evals
 
 See README.md in `scripts/eval` folder.
 
-### Generating the SysCaps with Llama-2
+## Prompts and running Llama-2
 
-To re-create the SysCaps data, follow instructions in the README.md in the `llama` directory.
+To re-create the SysCaps data, follow instructions in the README.md in the `llama` directory. Prompts are located in the generate scripts in that folder.
 
 ## Evaluating caption quality using attribute classifiers
 
